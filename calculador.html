@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Materias</title>
+<style>
+  body {
+    background: repeating-linear-gradient(45deg, #3fa34d, #3fa34d 10px, #4ac958 10px, #4ac958 20px);
+    font-family: 'Courier New', monospace;
+    color: #000;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    background-color: #ffd700;
+    color: #000;
+    padding: 15px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 0px #ff0000;
+    border-bottom: 5px solid #000;
+  }
+
+  .container {
+    margin: 40px auto;
+    background-color: #f4f4f4;
+    border: 5px solid #000;
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+    box-shadow: 8px 8px 0 #000;
+  }
+
+  input {
+    padding: 8px;
+    margin: 5px;
+    border: 2px solid #000;
+    font-family: 'Courier New', monospace;
+    font-size: 1em;
+    text-align: center;
+    background-color: #fff;
+  }
+
+  button {
+    background-color: #ff0000;
+    color: #fff;
+    border: 3px solid #000;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-shadow: 1px 1px 0px #000;
+  }
+
+  button:hover {
+    background-color: #ff6b00;
+  }
+
+  .resultado {
+    margin-top: 20px;
+    font-size: 1.5em;
+    padding: 10px;
+  }
+
+  .si-paso {
+    color: #00aa00;
+    font-weight: bold;
+  }
+
+  .no-paso {
+    color: #ff0000;
+    font-weight: bold;
+  }
+
+  .materia-label {
+    font-weight: bold;
+    font-size: 1.2em;
+    display: block;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+  <h1>📘 Calculadora de Materias 🧮</h1>
+  <div class="container">
+    <p>Periodo 1: <input type="number" id="p1" min="0" max="5" step="0.1"></p>
+    <p>Periodo 2: <input type="number" id="p2" min="0" max="5" step="0.1"></p>
+    <p>Periodo 3: <input type="number" id="p3" min="0" max="5" step="0.1"></p>
+
+    <button onclick="calcular()">Calcular Nota Final</button>
+
+    <div id="resultado" class="resultado"></div>
+  </div>
+
+<script>
+function calcular() {
+  let p1 = parseFloat(document.getElementById("p1").value) || 0;
+  let p2 = parseFloat(document.getElementById("p2").value) || 0;
+  let p3 = parseFloat(document.getElementById("p3").value) || 0;
+
+  // promedio de los dos primeros periodos (60% total)
+  let promedio12 = (p1 + p2) / 2;
+  let final = (promedio12 * 0.6) + (p3 * 0.4);
+  final = final.toFixed(2);
+
+  let resultado = document.getElementById("resultado");
+
+  if (final >= 3.0) {
+    resultado.innerHTML = `✅ <span class="si-paso">Sí pasó</span> con ${final}`;
+  } else {
+    resultado.innerHTML = `❌ <span class="no-paso">No pasó</span> con ${final}`;
+  }
+}
+</script>
+</body>
+</html>
